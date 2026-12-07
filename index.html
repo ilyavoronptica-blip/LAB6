@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Безопасная доска комментариев</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="board">
+    <h1 class="board__title">Доска комментариев</h1>
+
+    <form id="comment-form" class="form" novalidate>
+      <div class="form__field">
+        <label for="name">Имя <span class="hint">(2–30 символов)</span></label>
+        <input id="name" name="name" type="text" placeholder="Как вас зовут?" autocomplete="name">
+      </div>
+
+      <div class="form__field">
+        <label for="comment">Комментарий <span class="hint">(1–200 символов)</span></label>
+        <textarea id="comment" name="comment" rows="3" placeholder="Ваш комментарий..."></textarea>
+        <div class="form__meta">
+          <span id="char-counter">0 / 200</span>
+        </div>
+      </div>
+
+      <p id="form-error" class="form__error" role="alert" aria-live="polite" hidden></p>
+
+      <button type="submit" class="btn btn--primary">Добавить</button>
+    </form>
+
+    <section class="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title" class="comments__title">
+        Комментарии: <span id="comments-count">0</span>
+      </h2>
+      <p id="empty-hint" class="empty">Пока нет ни одного комментария.</p>
+      <ul id="comments-list" class="comments__list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
